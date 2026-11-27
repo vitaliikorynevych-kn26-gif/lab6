@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 using namespace std;
 
 int main() {
@@ -26,7 +27,10 @@ int main() {
     }
 
     cout << "Peretvorenyi masyv A: ";
-    for (int i = 0; i < n; i++) cout << a[i] << " ";
+    cout << fixed << setprecision(2);
+    for (int i = 0; i < n; i++) {
+        cout << setw(7) << a[i];
+    }
     cout << endl;
 
     return 0;
