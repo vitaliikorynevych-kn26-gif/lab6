@@ -2,11 +2,15 @@
 using namespace std;
 
 int main() {
-    const int n = 12;
-    int a[n] = {4, 3, 8, 5, 10, 15, 2, 7, 9, 6, 12, 20};
-    double c[n];
+    int n;
+    cout << "Vvedit rozmir masyvu n: ";
+    cin >> n;
+    int* a = new int[n];
+    double* c = new double[n];
+    cout << "Vvedit " << n << " elementiv masyvu A: ";
+    for (int i = 0; i < n; i++) cin >> a[i];
 
-    cout << "Заданий масив A: ";
+    cout << "Zadanyi masyv A: ";
     for (int i = 0; i < n; i++) cout << a[i] << " ";
     cout << endl;
 
@@ -14,25 +18,20 @@ int main() {
     for (int i = 0; i < n; i++) {
         if (a[i] % 2 != 0) {
             count++;
-            if (count == 2) {
-                p = i;
-                break;
-            }
+            if (count == 2) { p = i; break; }
         }
     }
 
     if (p == -1) {
-        cout << "Непарних елементів менше двох - масив C не можна побудувати." << endl;
-        return 0;
+        cout << "Neparnykh elementiv menshe dvokh - masyv C ne mozhna pobuduvaty." << endl;
+    } else {
+        for (int i = 0; i < n; i++) c[i] = (i >= p) ? (double)a[i] / a[p] : a[i];
+        cout << "Novoutvorenyi masyv C: ";
+        for (int i = 0; i < n; i++) cout << c[i] << " ";
+        cout << endl;
     }
 
-    for (int i = 0; i < n; i++) {
-        c[i] = (i >= p) ? (double)a[i] / a[p] : a[i];
-    }
-
-    cout << "Новоутворений масив C: ";
-    for (int i = 0; i < n; i++) cout << c[i] << " ";
-    cout << endl;
-
+    delete[] a;
+    delete[] c;
     return 0;
 }
