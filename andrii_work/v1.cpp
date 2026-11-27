@@ -6,7 +6,7 @@ int main() {
     int a[n] = {4, 3, 8, 5, 10, 15, 2, 7, 9, 6, 12, 20};
     double c[n];
 
-    cout << "Masyv A: ";
+    cout << "Заданий масив A: ";
     for (int i = 0; i < n; i++) cout << a[i] << " ";
     cout << endl;
 
@@ -22,7 +22,7 @@ int main() {
     }
 
     if (p == -1) {
-        cout << "Neparnykh elementiv menshe dvokh - masyv C ne mozhna pobuduvaty." << endl;
+        cout << "Непарних елементів менше двох - масив C не можна побудувати." << endl;
         return 0;
     }
 
@@ -30,7 +30,7 @@ int main() {
         c[i] = (i >= p) ? (double)a[i] / a[p] : a[i];
     }
 
-    cout << "Novoutvorenyi masyv C: ";
+    cout << "Новоутворений масив C: ";
     for (int i = 0; i < n; i++) cout << c[i] << " ";
     cout << endl;
 
