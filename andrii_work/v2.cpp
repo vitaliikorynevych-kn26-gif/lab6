@@ -1,5 +1,4 @@
 #include <iostream>
-#include <iomanip>
 using namespace std;
 
 int main() {
@@ -7,7 +6,11 @@ int main() {
     double a[n] = {-5, 3, -2, 8, 4, -7, 6, -1, 9, -3, 2, -4, 7, 1};
 
     cout << "Zadanyi masyv A: ";
-    for (int i = 0; i < n; i++) cout << a[i] << " ";
+    int idx = 0;
+    while (idx < n) {
+        cout << a[idx] << " ";
+        idx++;
+    }
     cout << endl;
 
     double sumNeg = 0, sumPos = 0;
@@ -27,9 +30,10 @@ int main() {
     }
 
     cout << "Peretvorenyi masyv A: ";
-    cout << fixed << setprecision(2);
-    for (int i = 0; i < n; i++) {
-        cout << setw(7) << a[i];
+    idx = 0;
+    while (idx < n) {
+        cout << a[idx] << " ";
+        idx++;
     }
     cout << endl;
 
