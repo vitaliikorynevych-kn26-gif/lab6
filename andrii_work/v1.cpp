@@ -1,14 +1,16 @@
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 
 int main() {
+    srand(time(0));
     int n;
     cout << "Vvedit rozmir masyvu n: ";
     cin >> n;
     int* a = new int[n];
     double* c = new double[n];
-    cout << "Vvedit " << n << " elementiv masyvu A: ";
-    for (int i = 0; i < n; i++) cin >> a[i];
+    for (int i = 0; i < n; i++) a[i] = rand() % 21 - 5;
 
     cout << "Zadanyi masyv A: ";
     for (int i = 0; i < n; i++) cout << a[i] << " ";
